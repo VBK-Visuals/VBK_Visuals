@@ -225,3 +225,58 @@ nav {
     }
 
 }
+
+/* Portfolio introduction */
+.page-intro {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.page-intro h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 20px;
+}
+
+.page-description {
+    color: #aaaaaa;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.nav-links a.active {
+    color: #C6A15B;
+}
+
+.nav-links a:hover {
+    color: #C6A15B;
+}
+
+/* Category filters */
+.category-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background-color: #222222;
+    color: white;
+    border: 1px solid #333333;
+    padding: 12px 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #C6A15B;
+    color: #111111;
+    border-color: #C6A15B;
+}
+
+.portfolio-card[hidden] {
+    display: none;
+}

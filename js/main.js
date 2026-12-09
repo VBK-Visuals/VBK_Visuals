@@ -1,4 +1,4 @@
-console.log("VBK Visuals Javascript loaded")
+console.log("VBK Visuals Javascript loaded");
 
 
 const filterButtons = document.querySelectorAll(".filter-btn");

@@ -45,7 +45,7 @@ nav {
 /* Introductie */
 .hero {
     min-height: 80vh;
-    display: wrap;
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -53,7 +53,7 @@ nav {
     padding: 40px 20px;
 
     background-image: url("../images/Background_Logo/Otters.jpg");
-    background-color: cover;
+    background-size: cover;
     background-position: center;
     position: relative;
 }
@@ -98,6 +98,11 @@ nav {
     text-decoration: none;
     font-weight: bold;
     border-radius: 3px;
+    transition: background-color 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #dfbd7c;
 }
 
 /* Portfolio preview */
@@ -159,6 +164,39 @@ nav {
     font-size: 25px;
 }
 
+
+/* Album page */
+.album-section {
+    padding: 20px 8% 80px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.album-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 30px;
+    color: #C6A15B;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-button:hover {
+    color: white;
+}
+
+
 /* Tablet en kleinere schermen */
 @media (max-width: 900px) {
 
@@ -170,6 +208,9 @@ nav {
         font-size: 42px;
     }
 
+    .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* Mobiele telefoons */
@@ -224,6 +265,17 @@ nav {
         height: 300px;
     }
 
+    .photo-grid {
+    grid-template-columns: 1fr;
+    }
+
+    .album-section {
+        padding: 20px 5% 60px;
+    }
+
+    .album-photo {
+        height: auto;
+    }
 }
 
 /* Portfolio introduction */

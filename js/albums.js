@@ -6,10 +6,7 @@ const albums = [
         category: "animals",
         cover: "images/Animals/5-IMG_9826.jpg",
         description: "Animals caught in a moment.",
-        photos: [
-            "images/Animals/1-DSC_0010.jpg",
-            "images/Animals/2-DSC_0207.jpg"
-        ]
+        folder: "images/Animals/"
     },
     {
         id: "cars-01",
@@ -17,10 +14,7 @@ const albums = [
         category: "cars",
         cover: "images/Cars/1-IMG_8062.jpg",
         description: "Capturing automotive beauty.",
-        photos: [
-            "images/Cars/4-IMG_8317.jpg",
-            "images/Cars/5-IMG_8723.jpg"
-        ]
+        folder: "images/Cars/"
     }
 ];
 

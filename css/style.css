@@ -261,6 +261,153 @@ body.lightbox-open {
 }
 
 
+/* About Page */
+
+.about-section {
+    padding: 40px 8% 80px;
+
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image {
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-content h2 {
+    font-size: 40px;
+    margin: 15px 0 25px;
+}
+
+.about-content p:not(.subtitle) {
+    color: #aaaaaa;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-content .btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+
+/* Specializations */
+
+.specializations-section {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #151515;
+}
+
+.specializations-section h2 {
+    font-size: 36px;
+    margin: 15px 0 40px;
+}
+
+.specializations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.specialization-card {
+    background-color: #1c1c1c;
+    padding: 35px 25px;
+    border: 1px solid #292929;
+    border-radius: 6px;
+    text-align: left;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.specialization-card:hover {
+    transform: translateY(-5px);
+    border-color: #C6A15B;
+}
+
+.specialization-number {
+    color: #C6A15B;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.specialization-card h3 {
+    margin: 20px 0 15px;
+}
+
+.specialization-card p {
+    color: #aaaaaa;
+    line-height: 1.7;
+}
+
+
+/* Equipment */
+
+.equipment-section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.equipment-section h2 {
+    font-size: 36px;
+    margin: 15px 0 40px;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.equipment-card {
+    background-color: #1c1c1c;
+    border: 1px solid #292929;
+    border-radius: 6px;
+    padding: 35px;
+    text-align: left;
+}
+
+.equipment-card h3 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.equipment-card p:not(.subtitle) {
+    color: #aaaaaa;
+    line-height: 1.7;
+}
+
+
+/* Contact Call to Action */
+
+.contact-cta {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #151515;
+    border-top: 1px solid #292929;
+}
+
+.contact-cta h2 {
+    font-size: 36px;
+    margin: 15px 0 20px;
+}
+
+.contact-cta .btn {
+    display: inline-block;
+    margin-top: 25px;
+}
+
+
 /* Tablet en kleinere schermen */
 @media (max-width: 900px) {
 
@@ -275,6 +422,19 @@ body.lightbox-open {
     .photo-grid {
     grid-template-columns: repeat(2, 1fr);
     }
+
+    .about-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+}
+
+.about-image img {
+    height: 450px;
+}
+
+.specializations-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
 }
 
 /* Mobiele telefoons */
@@ -363,6 +523,32 @@ body.lightbox-open {
         top: 10px;
         right: 10px;
     }
+
+    .about-image img {
+    height: auto;
+}
+
+.about-content h2 {
+    font-size: 30px;
+}
+
+.specializations-grid,
+.equipment-grid {
+    grid-template-columns: 1fr;
+}
+
+.specializations-section h2,
+.equipment-section h2,
+.contact-cta h2 {
+    font-size: 28px;
+}
+
+.about-section,
+.specializations-section,
+.equipment-section,
+.contact-cta {
+    padding: 50px 5%;
+}
 }
 
 /* Portfolio introduction */

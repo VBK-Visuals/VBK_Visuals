@@ -1,10 +1,9 @@
+
 const fs = require("node:fs");
 const path = require("node:path");
 
-const imagesFolder = path.join(__dirname, "../images/Animals");
-
-const files = fs.readdirSync(imagesFolder);
-
+const imagesFolder = path.join(__dirname, "../images");
+const dataFolder = path.join(__dirname, "../data");
 
 const allowedExtensions = [
     ".jpg",
@@ -14,41 +13,75 @@ const allowedExtensions = [
     ".avif"
 ];
 
-const photos = files.filter(file => {
+fs.mkdirSync(dataFolder, { recursive: true });
 
-    const extension = path.extname(file).toLowerCase();
-
-    return allowedExtensions.includes(extension);
-
+const folders = fs.readdirSync(imagesFolder, {
+    withFileTypes: true
 });
 
-photos.sort((a, b) => {
+folders.forEach(folder => {
 
-    return a.localeCompare(b, undefined, {
-        numeric: true,
-        sensitivity: "base"
+    if (!folder.isDirectory()) {
+        return;
+    }
+
+    if (folder.name === "Background_Logo" ||
+        folder.name === "About"
+    ) {
+        return;
+    }
+
+    const folderPath = path.join(
+        imagesFolder,
+        folder.name
+    );
+
+    const files = fs.readdirSync(folderPath, {
+        withFileTypes: true
     });
 
+    const photos = files
+        .filter(file => {
+
+            const extension = path.extname(
+                file.name
+            ).toLowerCase();
+
+            return file.isFile() &&
+                allowedExtensions.includes(extension);
+
+        })
+        .map(file => file.name);
+
+    photos.sort((a, b) => {
+
+        return a.localeCompare(b, undefined, {
+            numeric: true,
+            sensitivity: "base"
+        });
+
+    });
+
+    const photoPaths = photos.map(photo => {
+
+        return `images/${folder.name}/${photo}`;
+
+    });
+
+    const outputFile = path.join(
+        dataFolder,
+        `${folder.name.toLowerCase()}.json`
+    );
+
+    fs.writeFileSync(
+        outputFile,
+        JSON.stringify(photoPaths, null, 4)
+    );
+
+    console.log(
+        `${folder.name}: ${photos.length} photos generated`
+    );
+
 });
 
-console.log(photos);
-
-const photoPaths = photos.map(photo => {
-
-    return `images/Animals/${photo}`;
-
-});
-
-const outputFile = path.join(
-    __dirname,
-    "../data/animals.json"
-);
-
-fs.mkdirSync(path.dirname(outputFile), { recursive: true });
-
-fs.writeFileSync(
-    outputFile,
-    JSON.stringify(photoPaths, null, 4)
-);
-
-console.log("Gallery generated successfully!");
+console.log("All galleries generated successfully!");

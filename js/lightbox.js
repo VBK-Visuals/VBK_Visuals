@@ -5,7 +5,9 @@ const lightboxPrev = document.getElementById("lightbox-prev");
 const lightboxNext = document.getElementById("lightbox-next");
 const lightboxCounter = document.getElementById("lightbox-counter");
 
-const galleryPhotos = document.querySelectorAll(".album-photo");
+const lightboxGallery = document.getElementById("photo-grid");
+
+let galleryPhotos = [];
 
 let currentIndex = 0;
 
@@ -40,13 +42,19 @@ function closeLightbox() {
 
 }
 
-galleryPhotos.forEach((photo, index) => {
+lightboxGallery.addEventListener("click", event => {
 
-    photo.addEventListener("click", () => {
+    if (!event.target.classList.contains("album-photo")) {
+        return;
+    }
 
-        openLightbox(index);
+    galleryPhotos = Array.from(
+        lightboxGallery.querySelectorAll(".album-photo")
+    );
 
-    });
+    const index = galleryPhotos.indexOf(event.target);
+
+    openLightbox(index);
 
 });
 

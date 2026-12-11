@@ -29,28 +29,65 @@ if (selectedAlbum) {
 }
 
 
-function loadPhotos() {
 
-    if (!selectedAlbum || !Array.isArray(selectedAlbum.photos)) {
+async function loadPhotos() {
+
+    if (!selectedAlbum) {
         return;
     }
 
     const photoGrid = document.getElementById("photo-grid");
 
-    selectedAlbum.photos.forEach(photo => {
+    photoGrid.textContent = "Loading photos...";
 
-        const img = document.createElement("img");
+    try {
 
-        img.src = photo;
-        img.alt = selectedAlbum.title;
-        img.loading = "lazy";
+        const folderName = selectedAlbum.folder
+            .split("/")
+            .filter(Boolean)
+            .pop()
+            .toLowerCase();
 
-        img.classList.add("album-photo");
+        const response = await fetch(
+            `data/${folderName}.json`
+        );
 
-        photoGrid.appendChild(img);
+        if (!response.ok) {
+            throw new Error("Could not load gallery");
+        }
 
-    });
+        const photos = await response.json();
+
+        photoGrid.innerHTML = "";
+
+        photos.forEach(photo => {
+
+            const img = document.createElement("img");
+
+            img.src = photo;
+            img.alt = selectedAlbum.title;
+            img.loading = "lazy";
+
+            img.classList.add("album-photo");
+
+            photoGrid.appendChild(img);
+
+        });
+
+        if (photos.length === 0) {
+            photoGrid.textContent = "No photos available.";
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        photoGrid.textContent =
+            "Something went wrong while loading photos.";
+
+    }
 
 }
 
 loadPhotos();
+

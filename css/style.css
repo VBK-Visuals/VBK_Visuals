@@ -408,6 +408,220 @@ body.lightbox-open {
 }
 
 
+/* Services Page */
+
+.services-section {
+    padding: 40px 8% 80px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background-color: #1c1c1c;
+    border: 1px solid #292929;
+    border-radius: 6px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.service-card:hover {
+    border-color: #C6A15B;
+    transform: translateY(-5px);
+}
+
+.service-image {
+    height: 280px;
+    overflow: hidden;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.05);
+}
+
+.service-content {
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.service-content h2 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.service-description {
+    color: #aaaaaa;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.service-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.service-features li {
+    color: #cccccc;
+    margin-bottom: 12px;
+}
+
+.service-features li::before {
+    content: "\2713";
+    color: #C6A15B;
+    margin-right: 10px;
+}
+
+.service-price {
+    color: #C6A15B;
+    font-size: 22px;
+    font-weight: bold;
+
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.service-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+
+    padding: 14px 20px;
+
+    border: 1px solid #C6A15B;
+    border-radius: 4px;
+
+    color: #C6A15B;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.service-button:hover {
+    background-color: #C6A15B;
+    color: #111111;
+}
+
+
+/* Photography Process */
+
+.process-section {
+    padding: 80px 8%;
+    background-color: #151515;
+    text-align: center;
+}
+
+.process-section h2 {
+    font-size: 36px;
+    margin: 15px 0 50px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.process-card {
+    padding: 20px;
+}
+
+.process-number {
+    display: inline-flex;
+
+    width: 65px;
+    height: 65px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #C6A15B;
+    border-radius: 50%;
+
+    color: #C6A15B;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.process-card h3 {
+    margin: 25px 0 15px;
+}
+
+.process-card p {
+    color: #aaaaaa;
+    line-height: 1.7;
+}
+
+
+/* Frequently Asked Questions */
+
+.faq-section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.faq-section h2 {
+    font-size: 36px;
+    margin: 15px 0 40px;
+}
+
+.faq-list {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.faq-item {
+    background-color: #1c1c1c;
+    border: 1px solid #292929;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.faq-item summary {
+    padding: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.faq-item summary::marker {
+    color: #C6A15B;
+}
+
+.faq-item[open] {
+    border-color: #C6A15B;
+}
+
+.faq-item[open] summary {
+    color: #C6A15B;
+}
+
+.faq-item p {
+    color: #aaaaaa;
+    line-height: 1.7;
+    padding: 0 22px 22px;
+}
+
 /* Tablet en kleinere schermen */
 @media (max-width: 900px) {
 
@@ -426,6 +640,18 @@ body.lightbox-open {
     .about-section {
     grid-template-columns: 1fr;
     gap: 35px;
+
+    .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.service-image {
+    height: 220px;
+}
+
+.service-content {
+    padding: 25px;
+}
 }
 
 .about-image img {
@@ -526,6 +752,42 @@ body.lightbox-open {
 
     .about-image img {
     height: auto;
+
+    .services-grid,
+.process-grid {
+    grid-template-columns: 1fr;
+}
+
+.services-section,
+.process-section,
+.faq-section {
+    padding: 50px 5%;
+}
+
+.service-image {
+    height: 220px;
+}
+
+.service-content {
+    padding: 20px;
+}
+
+.service-content h2 {
+    font-size: 24px;
+}
+
+.process-section h2,
+.faq-section h2 {
+    font-size: 28px;
+}
+
+.process-card {
+    padding: 15px;
+}
+
+.faq-item summary {
+    padding: 18px;
+}
 }
 
 .about-content h2 {

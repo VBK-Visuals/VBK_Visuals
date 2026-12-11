@@ -25,9 +25,13 @@ folders.forEach(folder => {
         return;
     }
 
-    if (folder.name === "Background_Logo" ||
-        folder.name === "About"
-    ) {
+    const excludedFolders = [
+    "Background_Logo",
+    "About",
+    "Services"
+    ];
+
+    if (excludedFolders.includes(folder.name)) {
         return;
     }
 

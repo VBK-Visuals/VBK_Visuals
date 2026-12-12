@@ -111,9 +111,15 @@ function validateBooking(data) {
 }
 
 
-bookingForm.addEventListener("submit", event => {
+let isSubmitting = false;
+
+bookingForm.addEventListener("submit", async event => {
 
     event.preventDefault();
+
+    if (isSubmitting) {
+        return;
+    }
 
     formStatus.textContent = "";
 
@@ -133,12 +139,86 @@ bookingForm.addEventListener("submit", event => {
 
     }
 
+    isSubmitting = true;
+
+    submitButton.disabled = true;
+
+    submitButton.classList.add("loading");
+
+    submitButton.textContent = "Sending request...";
+
     showStatus(
-        "Form validation successful. This is a test. No booking request has been sent.",
-        "success"
+        "Processing your booking request...",
+        "info"
     );
 
+    try {
+
+        const response = await fetch(bookingForm.action, {
+
+            method: "POST",
+
+            body: formData,
+
+            headers: {
+                "Accept": "application/json"
+            }
+
+        });
+
+        if (response.ok) {
+
+            bookingForm.reset();
+
+            selectServiceFromURL();
+
+            setMinimumDate();
+
+            updateCharacterCounter();
+
+            showStatus(
+                "Thank you! Your booking request has been sent successfully. I will contact you as soon as possible.",
+                "success"
+            );
+
+        } else if (response.status === 429) {
+
+            showStatus(
+                "Too many requests. Please wait and try again later.",
+                "error"
+            );
+
+        } else {
+
+            showStatus(
+                "Your booking request could not be sent. Please try again.",
+                "error"
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error("Booking request failed:", error);
+
+        showStatus(
+            "A connection error occurred. Please check your internet connection and try again.",
+            "error"
+        );
+
+    } finally {
+
+        isSubmitting = false;
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = "Send Booking Request";
+
+        submitButton.classList.remove("loading");
+    }
+
 });
+
 
 submitButton.disabled = false;
 

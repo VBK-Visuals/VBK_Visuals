@@ -837,6 +837,59 @@ body.lightbox-open {
     color: #E57373;
 }
 
+
+/* Booking Loading Animation */
+
+.booking-submit.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.booking-submit.loading::before {
+    content: "";
+
+    width: 18px;
+    height: 18px;
+
+    border: 2px solid rgba(17, 17, 17, 0.3);
+    border-top-color: #111111;
+
+    border-radius: 50%;
+
+    animation: booking-spin 0.8s linear infinite;
+}
+
+.honeypot {
+    display: none;
+}
+
+.booking-privacy {
+    color: #aaaaaa;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+@keyframes booking-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .booking-submit.loading::before {
+        animation: none;
+    }
+}
+
 /* Tablet en kleinere schermen */
 @media (max-width: 900px) {
 

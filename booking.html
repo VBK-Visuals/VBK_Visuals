@@ -49,8 +49,40 @@
             your photography session.
         </p>
 
-        <form id="booking-form" method="post">
+        <form
+            id="booking-form"
+            action="https://formspree.io/f/xrpkpwja"
+            method="POST"
+        >
 
+        <input
+        type="hidden"
+        name="_subject"
+        value="New Booking Request - VBK Visuals"
+        >
+
+        <p class="booking-privacy">
+            Your personal information will be used to
+            process your booking request and contact
+            you about your photography session.
+            Form submissions are processed trough Formspree.
+        </p>
+
+        <div class="honeypot" aria-hidden="true">
+
+    <label for="website">
+        Leave this field empty
+    </label>
+
+    <input
+        type="text"
+        id="website"
+        name="_gotcha"
+        tabindex="-1"
+        autocomplete="off"
+    >
+
+</div>
             
 <div class="form-section">
 

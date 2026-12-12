@@ -11,6 +11,40 @@ body {
     font-family: Arial, sans-serif;
 }
 
+
+/* Algemene buttons */
+
+.btn {
+    display: inline-block;
+
+    background-color: #C6A15B;
+    color: #111111;
+
+    padding: 15px 30px;
+
+    border: 1px solid #C6A15B;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #dfbd7b;
+    border-color: #dfbd7b;
+    color: #111111;
+}
+
 /* Navigatiebalk */
 header {
     width: 100%;
@@ -1103,9 +1137,11 @@ body.lightbox-open {
     .about-section {
     grid-template-columns: 1fr;
     gap: 35px;
+    }
 
     .process-grid {
     grid-template-columns: repeat(2, 1fr);
+    }
 
     .booking-container {
     padding: 35px;
@@ -1119,7 +1155,6 @@ body.lightbox-open {
 .contact-form-container {
     padding: 30px;
 }
-}
 
 .service-image {
     height: 220px;
@@ -1127,7 +1162,6 @@ body.lightbox-open {
 
 .service-content {
     padding: 25px;
-}
 }
 
 .about-image img {

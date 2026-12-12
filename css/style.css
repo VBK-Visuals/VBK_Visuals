@@ -622,6 +622,221 @@ body.lightbox-open {
     padding: 0 22px 22px;
 }
 
+
+/* Booking Page */
+
+.booking-section {
+    padding: 40px 8% 80px;
+}
+
+.booking-container {
+    max-width: 850px;
+    margin: 0 auto;
+
+    background-color: #1c1c1c;
+    border: 1px solid #292929;
+    border-radius: 6px;
+
+    padding: 45px;
+}
+
+.booking-container h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.booking-description {
+    color: #aaaaaa;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.form-section {
+    padding: 30px 0;
+    border-top: 1px solid #333333;
+}
+
+.form-section h3 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    color: #dddddd;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+
+    background-color: #111111;
+    color: #ffffff;
+
+    border: 1px solid #383838;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    color-scheme: dark;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #888888;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #C6A15B;
+    box-shadow: 0 0 0 2px rgba(198, 161, 91, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+
+.form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.form-checkbox input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #C6A15B;
+    cursor: pointer;
+    margin-top: 3px;
+}
+
+.form-checkbox label {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.booking-submit {
+    width: 100%;
+    padding: 17px 25px;
+
+    background-color: #C6A15B;
+    color: #111111;
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+.booking-submit:hover:not(:disabled) {
+    background-color: #dfbd7b;
+}
+
+.booking-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.booking-note {
+    color: #888888;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+#form-status {
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+
+/* Booking Form Status */
+
+#form-status:empty {
+    display: none;
+}
+
+#form-status.success {
+    color: #4CAF50;
+    background-color: rgba(76, 175, 80, 0.1);
+    border: 1px solid #4CAF50;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+#form-status.error {
+    color: #E57373;
+    background-color: rgba(229, 115, 115, 0.1);
+    border: 1px solid #E57373;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+#form-status.info {
+    color: #C6A15B;
+    background-color: rgba(198, 161, 91, 0.1);
+    border: 1px solid #C6A15B;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+/* Character Counter */
+
+.character-counter {
+    color: #aaaaaa;
+    font-size: 13px;
+    text-align: right;
+}
+
+.character-counter.warning {
+    color: #C6A15B;
+}
+
+.character-counter.limit {
+    color: #E57373;
+}
+
 /* Tablet en kleinere schermen */
 @media (max-width: 900px) {
 
@@ -643,6 +858,10 @@ body.lightbox-open {
 
     .process-grid {
     grid-template-columns: repeat(2, 1fr);
+
+    .booking-container {
+    padding: 35px;
+    }
 }
 
 .service-image {
@@ -810,6 +1029,33 @@ body.lightbox-open {
 .equipment-section,
 .contact-cta {
     padding: 50px 5%;
+}
+
+.booking-section {
+    padding: 30px 5% 50px;
+}
+
+.booking-container {
+    padding: 20px;
+}
+
+.booking-container h2 {
+    font-size: 26px;
+}
+
+.form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-size: 16px;
+}
+
+.form-section {
+    padding: 25px 0;
 }
 }
 

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBK Visuals | Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">VBK Visuals</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+<section class="page-intro">
+
+    <p class="subtitle">LET'S CREATE TOGETHER</p>
+
+    <h1>Book a Photoshoot</h1>
+
+    <p class="page-description">
+        Tell me about your vision and
+        let's make it happen.
+    </p>
+
+</section>
+
+
+<section class="booking-section">
+
+    <div class="booking-container">
+
+        <h2>Booking Request</h2>
+
+        <p class="booking-description">
+            Fill in the form below to request
+            your photography session.
+        </p>
+
+        <form id="booking-form" method="post">
+
+            
+<div class="form-section">
+
+    <h3>Personal Information</h3>
+
+    <div class="form-row">
+
+        <div class="form-group">
+
+            <label for="full-name">Full name *</label>
+
+            <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="email">Email address *</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Your email address"
+                autocomplete="email"
+                required
+            >
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="phone">
+            Phone number (optional)
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+31 6 ..."
+            autocomplete="tel"
+        >
+
+    </div>
+
+</div>
+
+
+            
+<div class="form-section">
+
+    <h3>Photoshoot Details</h3>
+
+    <div class="form-group">
+
+        <label for="service">
+            Photography service *
+        </label>
+
+        <select id="service" name="service" required>
+
+            <option value="" disabled selected>
+                Select a photography service
+            </option>
+
+            <option value="sports">
+                Sports Photography
+            </option>
+
+            <option value="automotive">
+                Automotive Photography
+            </option>
+
+            <option value="portraits">
+                Portrait Photography
+            </option>
+
+            <option value="events">
+                Event Photography
+            </option>
+
+            <option value="other">
+                Other / Custom Photoshoot
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="form-row">
+
+        <div class="form-group">
+
+            <label for="date">Preferred date *</label>
+
+            <input
+                type="date"
+                id="date"
+                name="date"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="location">Location *</label>
+
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Photoshoot location"
+                required
+            >
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="budget">
+            Estimated budget (optional)
+        </label>
+
+        <select id="budget" name="budget">
+
+            <option value="">Select a budget</option>
+
+            <option value="under-50">Under €50</option>
+
+            <option value="50-100">€50 - €100</option>
+
+            <option value="100-200">€100 - €200</option>
+
+            <option value="200-500">€200 - €500</option>
+
+            <option value="500-plus">€500+</option>
+
+            <option value="discuss">To be discussed</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="message">
+            Tell me about your project *
+        </label>
+
+        <textarea
+            id="message"
+            name="message"
+            rows="6"
+            maxlength="3000"
+            placeholder="Describe your ideas, wishes and expectations..."
+            required
+        ></textarea>
+
+        <p id="character-counter" class="character-counter">
+            0 / 3000 characters</p>
+
+    </div>
+
+</div>
+
+
+            
+<div class="form-section">
+
+    <div class="form-checkbox">
+
+        <input
+            type="checkbox"
+            id="booking-agreement"
+            name="bookingAgreement"
+            value="accepted"
+            required
+        >
+
+        <label for="booking-agreement">
+            I understand that this is a booking
+            request, not a confirmed reservation.
+        </label>
+
+    </div>
+
+    <button
+        type="submit"
+        class="booking-submit"
+        id="booking-submit"
+        disabled
+    >
+        Send Booking Request
+    </button>
+
+    <p class="booking-note">
+        Your booking is only confirmed
+        after personal contact.
+    </p>
+
+    <p id="form-status" role="status"></p>
+
+</div>
+
+
+        </form>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+
+</body>
+
+</html>

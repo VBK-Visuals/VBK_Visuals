@@ -1,6 +1,7 @@
 
 console.log("Booking JavaScript loaded");
 
+const resetButton = document.getElementById("reset-form");
 const messageInput = document.getElementById("message");
 const characterCounter = document.getElementById("character-counter");
 const bookingForm = document.getElementById("booking-form");
@@ -143,6 +144,8 @@ bookingForm.addEventListener("submit", async event => {
 
     submitButton.disabled = true;
 
+    resetButton.disabled = true;
+
     submitButton.classList.add("loading");
 
     submitButton.textContent = "Sending request...";
@@ -212,6 +215,8 @@ bookingForm.addEventListener("submit", async event => {
 
         submitButton.disabled = false;
 
+        resetButton.disabled = false;
+
         submitButton.textContent = "Send Booking Request";
 
         submitButton.classList.remove("loading");
@@ -257,3 +262,32 @@ function updateCharacterCounter() {
 messageInput.addEventListener("input", updateCharacterCounter);
 
 updateCharacterCounter();
+
+
+function resetBookingForm() {
+
+    if (isSubmitting) {
+        return;
+    }
+
+    bookingForm.reset();
+
+    selectServiceFromURL();
+
+    setMinimumDate();
+
+    updateCharacterCounter();
+
+    formStatus.textContent = "";
+
+    formStatus.classList.remove(
+        "success",
+        "error",
+        "info"
+    );
+
+}
+
+resetButton.addEventListener("click", resetBookingForm);
+
+resetButton.disabled = false;

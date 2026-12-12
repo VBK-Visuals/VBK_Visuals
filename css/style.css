@@ -872,6 +872,40 @@ body.lightbox-open {
     margin-bottom: 20px;
 }
 
+
+/* Booking Form Actions */
+
+.booking-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 15px;
+}
+
+.booking-reset {
+    padding: 17px 25px;
+    background-color: transparent;
+    color: #C6A15B;
+    border: 1px solid #C6A15B;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.booking-reset:hover:not(:disabled) {
+    background-color: #C6A15B;
+    color: #111111;
+}
+
+.booking-reset:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
 @keyframes booking-spin {
 
     from {
@@ -1110,6 +1144,12 @@ body.lightbox-open {
 .form-section {
     padding: 25px 0;
 }
+
+.booking-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
 }
 
 /* Portfolio introduction */

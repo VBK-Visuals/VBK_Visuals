@@ -1,13 +1,13 @@
 
 console.log("Booking JavaScript loaded");
 
+const messageInput = document.getElementById("message");
+const characterCounter = document.getElementById("character-counter");
 const bookingForm = document.getElementById("booking-form");
 const serviceSelect = document.getElementById("service");
 const dateInput = document.getElementById("date");
 const submitButton = document.getElementById("booking-submit");
 const formStatus = document.getElementById("form-status");
-const messageInput = document.getElementById("message");
-const characterCounter = document.getElementById("character-counter");
 
 
 function selectServiceFromURL() {
@@ -142,7 +142,6 @@ bookingForm.addEventListener("submit", event => {
 
 submitButton.disabled = false;
 
-
 bookingForm.addEventListener("input", () => {
 
     formStatus.textContent = "";
@@ -155,12 +154,12 @@ bookingForm.addEventListener("input", () => {
 
 });
 
-
-
 function updateCharacterCounter() {
 
     const currentLength = messageInput.value.length;
     const maxLength = messageInput.maxLength;
+
+    console.log("Aantal tekens:", currentLength);
 
     characterCounter.textContent =
         `${currentLength} / ${maxLength} characters`;
@@ -168,15 +167,13 @@ function updateCharacterCounter() {
     characterCounter.classList.remove("warning", "limit");
 
     if (currentLength >= maxLength) {
-
         characterCounter.classList.add("limit");
-
     } else if (currentLength >= maxLength * 0.9) {
-
         characterCounter.classList.add("warning");
-
     }
 
 }
+
+messageInput.addEventListener("input", updateCharacterCounter);
 
 updateCharacterCounter();
